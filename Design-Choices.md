@@ -2,7 +2,8 @@ Since there's no way to target specific games (given the millions that exist), t
 
 **Why usermode? Why not use a driver?**  
 
-Most criticisms of the project seems to center around aspects which are out of the project's scope and cannot be inherently solved within our usermode execution environment, such as "anti-cheat should be server-sided", or "anti-cheat should run in kernelmode". This type of thinking is often unaware that business requirements may exist which prevent a specific technical style from being implemented, or simply don't understand project scope. While a kernelmode version of this project does exist, there is almost no point making it open source, since:
+Most criticisms of the project seems to center around aspects which are out of the project's scope and cannot be inherently solved within our usermode execution environment, such as "anti-cheat should be server-sided", or "anti-cheat should run in kernelmode". This type of thinking is often unaware that business requirements may exist which prevent a specific technical style from being implemented, or simply don't understand project scope. While a kernelmode version of this project does exist, there is almost no point making it open source, since:  
+
 a) 99.9% of GitHub users won't have a valid EV certificate, and thus a KM project cannot be used practically  
 b) Security-related kernelmode projects being open source can lead to easy exploitation  
 c) I don't want to assume any liability for someone else who signs and deploys a driver with my code and then has their user's machines potentially compromised if any exploit exists.  
