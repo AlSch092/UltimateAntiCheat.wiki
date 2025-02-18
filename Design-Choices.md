@@ -2,7 +2,7 @@ Since there's no way to target specific games (given the huge number that exist)
 
 ## _Why usermode? Why not use a driver?_
 
-With this being an open source project, I felt as though having it run in usermode was the best decision for usability, ability to collaborate, and compatibility between different Windows builds. Usermode allows people to easily run the program without changing their machine's settings, while providing the assurance that their machine won't be bricked. I also found it an interesting challenge to see how effective a system could be while not needing a driver.
+With this being an open source project, I felt as though having it run in usermode was the best decision for usability, ability to collaborate, and compatibility between different Windows builds. Usermode allows people to easily run the program without changing their machine's settings (to allow unsigned drivers), while providing the assurance that their machine won't be bricked. I also found it an interesting challenge to see how effective a system could be while not needing a driver.
 
 Most criticisms of the project seem to be around aspects which are completely out of the project's scope and cannot be inherently solved within our execution environment, such as: "the project is fundamentally wrong because anti-cheat should be server-sided", or "anti-cheat should run in kernelmode". This type of thinking is often by those unaware that business requirements may exist which prevent a specific technical style from being implemented, or simply don't understand project scope. While a kernelmode version of this project does exist, there is almost no point in making it open source, because:  
 
