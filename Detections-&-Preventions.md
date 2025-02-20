@@ -49,7 +49,7 @@ A full list of detections & preventions are as follows:
 - Sections remapping with `SEC_NO_CHANGE`  
 - Spoofing `NumberOfSections` in PE header at runtime  
 - Module name randomization at runtime (`UltimateAnticheat.exe` -> `dsfWEF1@45^dsf`)  
-- Prevent new threads from being created if their start address isn't in a legitimate module (Windows 10 only)  
+- Prevent new threads from being created if their start address isn't in a legitimate module (patch over their start address with a `ret`, Windows 10 only)  
 - Check return address of certain routines to prevent remote calling/spoofing  
  
 ## Debugger-related:
