@@ -1,0 +1,63 @@
+A full list of detections & preventions are as follows:
+
+# Detections:
+
+## Memory-related
+- Integrity checks on `.text`, `.rdata`, and sections on disc file vs. loaded image (current process)  
+- Manual mapped module checks (currently only stray PE headers)  
+- TLS callback structure modification checks (check if someone modified the address of the callback routine)  
+- IAT modification checks (IAT entry's routine points to an unknown module)    
+- Re-re-mapping checks (check if someone remapped sections after we already remapped it)  
+- Function preamble "jmp" checks on certain routines such as `ws2_32.send` & `ws2_32.recv`  
+- Integrity checks on sections of WINTRUST.dll (check if someone is manipulating cert check routines)  
+- Scans newly created processes for blacklisted byte patterns  
+- Check if any pages within `.text` have write permissions  
+- DLL load callback/notifications, newly loaded modules are cert checked  
+- Detect new threads via TLS callback  
+
+## Debugger-related
+- PEB structure `BeingDebugged` check  
+- `CloseHandle()` with invalid handle (check if any debugger handles the exception)  
+- `DebugPort` check via `NtQueryInformationProcess`  
+- Kernel debugger: shared memory (`_KUSER_SHARED_DATA`) check (`KdDebuggerEnabled` field)  
+- Kernel debugger: `NtQuerySystemInformation` with `SystemKernelDebuggerInformation` (35)  
+- Heap flags check (heap force flags)  
+- `CheckRemoteDebuggerPresent` on current process  
+- "VEH debugger" checks (Cheat Engine, loads `vehdebug-x86_64.dll` into process)  
+
+## Modules:
+- Check for unsigned modules loaded into process  
+- Check embedded signature & catalog for modules  
+
+## Processes & handles:
+- Monitors new process creation  
+- Detects open process handles to our process  
+- Check window names & text of processes (not recommended in a live setting, large false positive risk)  
+- Blacklisted process check by name  
+
+## Misc:
+- Secure boot check  
+- Test signing mode check (DSE)  
+- Hypervisor checks  
+- Registry value modification monitoring  
+- Server-client heartbeat to check if a client is running the program  
+
+# Preventions:
+
+## Memory-related:
+- User APC blocking via undocumented `ntdll.Ordinal8` patching  
+- Sections remapping with `SEC_NO_CHANGE`  
+- Spoofing `NumberOfSections` in PE header at runtime  
+- Module name randomization at runtime (`UltimateAnticheat.exe` -> `dsfWEF1@45^dsf`)  
+- Prevent new threads from being created if their start address isn't in a legitimate module (Windows 10 only)  
+- Check return address of certain routines to prevent remote calling/spoofing  
+ 
+## Debugger-related:
+- Closes known debuggers by creating a remote thread on their `ExitProcess` routine  
+- `ThreadHideFromDebugger` via `NtSetInformationThread`  
+- Patches over `initializeVEH` export routine in `vehdebug-x86_64.dll`  
+- Mitigation policies (may or may not work depending on your OS build)  
+
+## Misc:
+- Stops multiple instances of the program from being run by using shared memory  
+- Force unload blacklisted drivers (coming in next code push)  
