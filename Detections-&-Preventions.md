@@ -51,6 +51,7 @@ A full list of detections & preventions are as follows:
 - Module name randomization at runtime (`UltimateAnticheat.exe` -> `dsfWEF1@45^dsf`)  
 - Prevent new threads from being created if their start address isn't in a legitimate module (patch over their start address with a `ret`, Windows 10 only)  
 - Check return address of certain routines to prevent remote calling/spoofing  
+- Protects program settings class object from being modified/written to at runtime by making use of my project: [RemapProtectedClass](https://github.com/AlSch092/RemapProtectedClass)
  
 ## Debugger-related:
 - Closes known debuggers by creating a remote thread on their `ExitProcess` routine  
