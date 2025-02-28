@@ -17,13 +17,14 @@ A full list of detections & preventions are as follows:
 
 ## Debugger-related
 - PEB structure `BeingDebugged` check  
+- Hardware debugger checks (check all debug registers)  
 - `CloseHandle()` with invalid handle (check if any debugger handles the exception)  
 - `DebugPort` check via `NtQueryInformationProcess`  
 - Kernel debugger: shared memory (`_KUSER_SHARED_DATA`) check (`KdDebuggerEnabled` field)  
 - Kernel debugger: `NtQuerySystemInformation` with `SystemKernelDebuggerInformation` (35)  
 - Heap flags check (heap force flags)  
 - `CheckRemoteDebuggerPresent` on current process  
-- "VEH debugger" checks (Cheat Engine, loads `vehdebug-x86_64.dll` into process)  
+- Cheat Engine "VEH debugger" checks (look for loaded `vehdebug-x86_64.dll` module into our process)  
 
 ## Modules:
 - Check for unsigned modules loaded into process  
@@ -51,11 +52,11 @@ A full list of detections & preventions are as follows:
 - Module name randomization at runtime (`UltimateAnticheat.exe` -> `dsfWEF1@45^dsf`)  
 - Prevent new threads from being created if their start address isn't in a legitimate module (patch over their start address with a `ret`, Windows 10 only)  
 - Check return address of certain routines to prevent remote calling/spoofing  
-- Protects program settings class object from being modified/written to at runtime by making use of my project: [RemapProtectedClass](https://github.com/AlSch092/RemapProtectedClass)
+- Protects the program's `Settings` class object from being modified/written to at runtime by making use of my project: [RemapProtectedClass](https://github.com/AlSch092/RemapProtectedClass)
  
 ## Debugger-related:
 - Closes known debuggers by creating a remote thread on their `ExitProcess` routine  
-- `ThreadHideFromDebugger` via `NtSetInformationThread`  
+- Stops debuggers from attaching to program threads by calling `NtSetInformationThread` with `ThreadHideFromDebugger` for each thread
 - Patches over `initializeVEH` export routine in `vehdebug-x86_64.dll`  
 - Mitigation policies (may or may not work depending on your OS build)  
 
