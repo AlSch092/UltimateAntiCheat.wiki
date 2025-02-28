@@ -4,7 +4,7 @@ A full list of detections & preventions are as follows:
 
 ## Memory-related
 - Integrity checks on `.text`, `.rdata`, and sections on disc file vs. loaded image (current process)  
-- Manual mapped module checks (currently only stray PE headers)  
+- Manual mapped module checks (both PE headers & erased headers)
 - TLS callback structure modification checks (check if someone modified the address of the callback routine)  
 - IAT modification checks (IAT entry's routine points to an unknown module)    
 - Re-re-mapping checks (check if someone remapped sections after we already remapped it)  
