@@ -16,10 +16,12 @@ A full list of detections & preventions are as follows:
 - Detect new threads via TLS callback  
 
 ## Debugger-related
+- Simple `IsDebuggerPresent` call  
 - PEB structure `BeingDebugged` check  
-- Hardware debugger checks (check all debug registers)  
-- `CloseHandle()` with invalid handle (check if any debugger handles the exception)  
-- `DebugPort` check via `NtQueryInformationProcess`  
+- Hardware debugger checks (check debug registers)  
+- `CloseHandle()` with invalid handle (check if any debugger handles the generated exception)  
+- `DebugPort` flag check via `NtQueryInformationProcess`  
+- Process Debug Flags check via `NtQueryInformationProcess`  
 - Kernel debugger: shared memory (`_KUSER_SHARED_DATA`) check (`KdDebuggerEnabled` field)  
 - Kernel debugger: `NtQuerySystemInformation` with `SystemKernelDebuggerInformation` (35)  
 - Heap flags check (heap force flags)  
@@ -38,9 +40,9 @@ A full list of detections & preventions are as follows:
 
 ## Misc:
 - Secure boot check  
-- Test signing mode check (DSE)  
+- Check if Windows is in "Test signing mode" (driver signature enforcement)  
 - Hypervisor checks  
-- Registry value modification monitoring  
+- Registry value modification monitoring (only monitors a couple currently, related to DeviceGuard & Secure Boot) 
 - Server-client heartbeat to check if a client is running the program  
 
 # Preventions:
