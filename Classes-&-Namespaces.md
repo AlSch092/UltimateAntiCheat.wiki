@@ -2,7 +2,7 @@
 Overall, the project's class design is relatively simple. It features several classes representing unique functionalities, with a couple classes making use of inheritance. Most classes are marked with the `final` keyword to prevent further inheritance. The following is a list of classes with brief descriptions, and any noteworthy details.  
 
 ## AntiCheat
-The class which contains objects that are essential for functionality of the project's goals, such as `Detections`, `Preventions`, and `NetClient`. Also serves as the interface for startup & shutdown. Creating an object of this type will start up all anti-cheat functionalities.
+The class which contains objects that are essential for functionality of the project's goals, such as `Detections`, `Preventions`, and `NetClient`. Also conducts pre-initialize checks to ensure the system environment is aligned with anti-cheat security settings. Creating an object of this type will start up all anti-cheat functionalities.
 
 ## AntiCheatInitFail : public std::exception
 Represents an error state during anti-cheat initialization. Catching an exception of this type during `AntiCheat` object creation implies that something went wrong during the `AntiCheat` object's startup, and that the program cannot safely continue execution.
@@ -83,7 +83,7 @@ The following is the list of namespaces from the project. These were made namesp
 Contains a set of functions to assist with checking code signing certificates & catalogs associated with files.
 
 ## API
-
+Contains the anti-cheat server endpoint information, along with dispatch routine to launch anti-cheat functions + shutdown when finished. This namespace may be removed in future versions, as the `AntiCheat` class is already being used as the main interface.
 
 ## Splash
 Functions which create & show the start-up splash screen. Contains the file name of the splash screen image to show.
